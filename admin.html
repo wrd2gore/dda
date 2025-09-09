@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المالك - الشاهين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #333333;
+            --accent-color: #ff4500;
+            --link-color: #4a90e2;
+            --bg-light: #ffffff;
+            --bg-medium: #f0f0f0;
+            --text-color: #1a1a1a;
+            --text-light: #ffffff;
+            --border-radius: 8px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+        }
+
+        .logo-image { 
+            height: 50px; 
+            margin-left: 1rem;
+        }
+
+        .logout-btn {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color var(--transition-speed);
+        }
+
+        .logout-btn:hover {
+            background-color: #d63b00;
+        }
+
+        .section-padding {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--link-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .admin-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--text-light);
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid var(--link-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: 'Tajawal', Arial, sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 15px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: #d63b00;
+        }
+
+        .admin-parts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .admin-part-item {
+            padding: 1rem;
+            background: var(--bg-medium);
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-part-item img {
+            max-width: 100px;
+            height: auto;
+            border-radius: var(--border-radius);
+        }
+
+        .part-details {
+            flex-grow: 1;
+            margin-right: 1rem;
+        }
+
+        .part-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-weight: 500;
+            transition: background-color var(--transition-speed);
+        }
+
+        .edit-btn {
+            background-color: var(--link-color);
+            color: var(--text-light);
+        }
+
+        .edit-btn:hover {
+            background-color: #3a7bc8;
+        }
+
+        .delete-btn {
+            background-color: #e63946;
+            color: var(--text-light);
+        }
+
+        .delete-btn:hover {
+            background-color: #c81c2e;
+        }
+
+        .message-box {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-weight: 500;
+            font-size: 1rem;
+            display: none;
+            transition: opacity var(--transition-speed) ease-in-out;
+            opacity: 0;
+        }
+
+        .auth-section {
+            padding: 4rem 0;
+            background-color: var(--bg-medium);
+        }
+
+        .auth-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--text-light);
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+    <div id="message-box" class="message-box"></div>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo.png" alt="شعار الشاهين" class="logo-image">
+                    لوحة تحكم المالك - الشاهين
+                </div>
+                <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section id="login" class="auth-section section-padding">
+            <div class="container">
+                <h2 class="section-title">تسجيل الدخول</h2>
+                <div class="auth-form">
+                    <h3>تسجيل الدخول</h3>
+                    <div class="form-group">
+                        <label for="login-email">البريد الإلكتروني</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">كلمة المرور</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button class="submit-btn" onclick="login()">تسجيل الدخول</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin-panel" class="section-padding" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">إدارة المخزون</h2>
+                <div class="admin-form">
+                    <h3>إضافة قطعة جديدة</h3>
+                    <div class="form-group">
+                        <label for="part-category">الفئة</label>
+                        <select id="part-category" onchange="updateSubcategoryOptions()">
+                            <option value="engine">محركات</option>
+                            <option value="gearbox">علب التروس</option>
+                            <option value="body">قطع الهيكل</option>
+                            <option value="ecu">وحدات التحكم</option>
+                            <option value="suspension">قطع التعليق</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="subcategory-group" style="display: none;">
+                        <label for="part-subcategory">الفئة الفرعية</label>
+                        <select id="part-subcategory" onchange="updateModelOptions()">
+                            <!-- Options populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group" id="model-group" style="display: none;">
+                        <label for="part-model">موديل السيارة</label>
+                        <select id="part-model">
+                            <!-- Options populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="part-name">اسم القطعة</label>
+                        <input type="text" id="part-name" placeholder="مثال: باب أمامي S-Class">
+                    </div>
+                    <div class="form-group">
+                        <label for="part-year">سنة الصنع</label>
+                        <input type="text" id="part-year" placeholder="مثال: 2007-2025">
+                    </div>
+                    <div class="form-group">
+                        <label for="part-price">السعر</label>
+                        <input type="text" id="part-price" placeholder="مثال: 50 ريال عماني">
+                    </div>
+                    <div class="form-group">
+                        <label for="part-image">صورة القطعة (اسم الملف)</label>
+                        <input type="text" id="part-image" placeholder="مثال: s_class_door.png">
+                    </div>
+                    <button class="submit-btn" onclick="addPart()">إضافة القطعة</button>
+
+                    <h3 style="margin-top: 2rem;">القطع الحالية</h3>
+                    <div id="admin-parts-list" class="admin-parts-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2025 الشاهين لقطع غيار السكراب. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simulated database with comprehensive model coverage
+        let allMercedesParts = {
+            engine: [
+                { name: "محرك M111", year: "2007-2010", price: "200 ريال عماني", img: "assets/engines/engine_m111.png" },
+                { name: "محرك M271", year: "2010-2015", price: "350 ريال عماني", img: "assets/engines/engine_m271.png" },
+                { name: "محرك M274", year: "2016-2020", price: "500 ريال عماني", img: "assets/engines/engine_m274.png" },
+                { name: "محرك OM651 (ديزل)", year: "2011-2018", price: "400 ريال عماني", img: "assets/engines/engine_om651_diesel.png" },
+                { name: "محرك M256", year: "2021-2022", price: "750 ريال عماني", img: "assets/engines/engine_m256_2021_2022.png" },
+                { name: "محرك M256 (PHEV)", year: "2023-2025", price: "900 ريال عماني", img: "assets/engines/engine_phev_2023_2025.png" }
+            ],
+            gearbox: [
+                { name: "جير 7G-Tronic", year: "2007-2012", price: "150 ريال عماني", img: "assets/gearbox/gearbox_7g_tronic.png" },
+                { name: "جير 9G-Tronic", year: "2013-2025", price: "250 ريال عماني", img: "assets/gearbox/gearbox_9g_tronic.png" },
+                { name: "علبة تروس 722.9", year: "2007-2014", price: "220 ريال عماني", img: "assets/gearbox/gearbox_722_9.png" },
+                { name: "جير DCT", year: "2018-2025", price: "300 ريال عماني", img: "assets/gearbox/gearbox_dct.png" }
+            ],
+            body: {
+                doors: {
+                    "s-class": [{ name: "باب أمامي S-Class", year: "2020", price: "60 ريال عماني", img: "assets/body/doors/s_class_door.png" }],
+                    "a-class": [{ name: "باب أمامي A-Class", year: "2019", price: "50 ريال عماني", img: "assets/body/doors/a_class_door.png" }],
+                    "c-class": [{ name: "باب أمامي C-Class", year: "2016", price: "55 ريال عماني", img: "assets/body/doors/c_class_door.png" }],
+                    "e-class": [{ name: "باب أمامي E-Class", year: "2018", price: "58 ريال عماني", img: "assets/body/doors/e_class_door.png" }],
+                    "cla": [{ name: "باب أمامي CLA", year: "2020", price: "52 ريال عماني", img: "assets/body/doors/cla_door.png" }],
+                    "glc": [{ name: "باب أمامي GLC", year: "2021", price: "60 ريال عماني", img: "assets/body/doors/glc_door.png" }],
+                    "gle": [{ name: "باب أمامي GLE", year: "2019", price: "62 ريال عماني", img: "assets/body/doors/gle_door.png" }],
+                    "amg": [{ name: "باب أمامي AMG", year: "2020", price: "70 ريال عماني", img: "assets/body/doors/amg_door.png" }],
+                    "g-class": [{ name: "باب أمامي G-Class", year: "2022", price: "75 ريال عماني", img: "assets/body/doors/g_class_door.png" }]
+                },
+                front_windows: {
+                    "s-class": [{ name: "زجاج أمامي S-Class", year: "2020", price: "55 ريال عماني", img: "assets/body/front_windows/s_class_window.png" }],
+                    "a-class": [{ name: "زجاج أمامي A-Class", year: "2019", price: "45 ريال عماني", img: "assets/body/front_windows/a_class_window.png" }],
+                    "c-class": [{ name: "زجاج أمامي C-Class", year: "2016", price: "48 ريال عماني", img: "assets/body/front_windows/c_class_window.png" }],
+                    "e-class": [{ name: "زجاج أمامي E-Class", year: "2018", price: "50 ريال عماني", img: "assets/body/front_windows/e_class_window.png" }],
+                    "cla": [{ name: "زجاج أمامي CLA", year: "2020", price: "47 ريال عماني", img: "assets/body/front_windows/cla_window.png" }],
+                    "glc": [{ name: "زجاج أمامي GLC", year: "2021", price: "50 ريال عماني", img: "assets/body/front_windows/glc_window.png" }],
+                    "gle": [{ name: "زجاج أمامي GLE", year: "2019", price: "52 ريال عماني", img: "assets/body/front_windows/gle_window.png" }],
+                    "amg": [{ name: "زجاج أمامي AMG", year: "2020", price: "60 ريال عماني", img: "assets/body/front_windows/amg_window.png" }],
+                    "g-class": [{ name: "زجاج أمامي G-Class", year: "2022", price: "65 ريال عماني", img: "assets/body/front_windows/g_class_window.png" }]
+                },
+                bumpers: {
+                    "s-class": [{ name: "مصد أمامي S-Class", year: "2020", price: "40 ريال عماني", img: "assets/body/bumpers/s_class_bumper.png" }],
+                    "a-class": [{ name: "مصد أمامي A-Class", year: "2019", price: "30 ريال عماني", img: "assets/body/bumpers/a_class_bumper.png" }],
+                    "c-class": [{ name: "مصد أمامي C-Class", year: "2015", price: "35 ريال عماني", img: "assets/body/bumpers/c_class_bumper.png" }],
+                    "e-class": [{ name: "مصد أمامي E-Class", year: "2018", price: "38 ريال عماني", img: "assets/body/bumpers/e_class_bumper.png" }],
+                    "cla": [{ name: "مصد أمامي CLA", year: "2020", price: "35 ريال عماني", img: "assets/body/bumpers/cla_bumper.png" }],
+                    "glc": [{ name: "مصد أمامي GLC", year: "2021", price: "40 ريال عماني", img: "assets/body/bumpers/glc_bumper.png" }],
+                    "gle": [{ name: "مصد أمامي GLE", year: "2019", price: "42 ريال عماني", img: "assets/body/bumpers/gle_bumper.png" }],
+                    "amg": [{ name: "مصد أمامي AMG", year: "2020", price: "50 ريال عماني", img: "assets/body/bumpers/amg_bumper.png" }],
+                    "g-class": [{ name: "مصد أمامي G-Class", year: "2022", price: "55 ريال عماني", img: "assets/body/bumpers/g_class_bumper.png" }]
+                },
+                lights: {
+                    "s-class": [{ name: "شمعة خلفية S-Class", year: "2020", price: "50 ريال عماني", img: "assets/body/lights/s_class_taillight.png" }],
+                    "a-class": [{ name: "شمعة أمامية A-Class", year: "2019", price: "40 ريال عماني", img: "assets/body/lights/a_class_headlight.png" }],
+                    "c-class": [{ name: "شمعة أمامية C-Class", year: "2016", price: "45 ريال عماني", img: "assets/body/lights/c_class_headlight.png" }],
+                    "e-class": [{ name: "شمعة أمامية E-Class", year: "2018", price: "45 ريال عماني", img: "assets/body/lights/e_class_light.png" }],
+                    "cla": [{ name: "شمعة أمامية CLA", year: "2020", price: "42 ريال عماني", img: "assets/body/lights/cla_headlight.png" }],
+                    "glc": [{ name: "شمعة أمامية GLC", year: "2021", price: "45 ريال عماني", img: "assets/body/lights/glc_headlight.png" }],
+                    "gle": [{ name: "شمعة أمامية GLE", year: "2019", price: "48 ريال عماني", img: "assets/body/lights/gle_headlight.png" }],
+                    "amg": [{ name: "شمعة أمامية AMG", year: "2020", price: "55 ريال عماني", img: "assets/body/lights/amg_headlight.png" }],
+                    "g-class": [{ name: "شمعة أمامية G-Class", year: "2022", price: "60 ريال عماني", img: "assets/body/lights/g_class_headlight.png" }]
+                },
+                hoods: {
+                    "s-class": [{ name: "كبوت S-Class", year: "2020", price: "60 ريال عماني", img: "assets/body/hoods/s_class_hood.png" }],
+                    "a-class": [{ name: "كبوت A-Class", year: "2019", price: "50 ريال عماني", img: "assets/body/hoods/a_class_hood.png" }],
+                    "c-class": [{ name: "كبوت C-Class", year: "2016", price: "55 ريال عماني", img: "assets/body/hoods/c_class_hood.png" }],
+                    "e-class": [{ name: "كبوت E-Class", year: "2018", price: "58 ريال عماني", img: "assets/body/hoods/e_class_hood.png" }],
+                    "cla": [{ name: "كبوت CLA", year: "2019", price: "55 ريال عماني", img: "assets/body/hoods/cla_hood.png" }],
+                    "glc": [{ name: "كبوت GLC", year: "2021", price: "60 ريال عماني", img: "assets/body/hoods/glc_hood.png" }],
+                    "gle": [{ name: "كبوت GLE", year: "2019", price: "62 ريال عماني", img: "assets/body/hoods/gle_hood.png" }],
+                    "amg": [{ name: "كبوت AMG", year: "2020", price: "70 ريال عماني", img: "assets/body/hoods/amg_hood.png" }],
+                    "g-class": [{ name: "كبوت G-Class", year: "2022", price: "75 ريال عماني", img: "assets/body/hoods/g_class_hood.png" }]
+                },
+                fenders: {
+                    "s-class": [{ name: "رفرف جانبي S-Class", year: "2020", price: "45 ريال عماني", img: "assets/body/fenders/s_class_fender.png" }],
+                    "a-class": [{ name: "رفرف جانبي A-Class", year: "2019", price: "35 ريال عماني", img: "assets/body/fenders/a_class_fender.png" }],
+                    "c-class": [{ name: "رفرف جانبي C-Class", year: "2016", price: "40 ريال عماني", img: "assets/body/fenders/c_class_fender.png" }],
+                    "e-class": [{ name: "رفرف جانبي E-Class", year: "2018", price: "42 ريال عماني", img: "assets/body/fenders/e_class_fender.png" }],
+                    "cla": [{ name: "رفرف جانبي CLA", year: "2020", price: "40 ريال عماني", img: "assets/body/fenders/cla_fender.png" }],
+                    "glc": [{ name: "رفرف جانبي GLC", year: "2021", price: "40 ريال عماني", img: "assets/body/fenders/glc_fender.png" }],
+                    "gle": [{ name: "رفرف جانبي GLE", year: "2019", price: "45 ريال عماني", img: "assets/body/fenders/gle_fender.png" }],
+                    "amg": [{ name: "رفرف جانبي AMG", year: "2020", price: "50 ريال عماني", img: "assets/body/fenders/amg_fender.png" }],
+                    "g-class": [{ name: "رفرف جانبي G-Class", year: "2022", price: "55 ريال عماني", img: "assets/body/fenders/g_class_fender.png" }]
+                },
+                mirrors: {
+                    "s-class": [{ name: "مرآة جانبية S-Class", year: "2020", price: "35 ريال عماني", img: "assets/body/mirrors/s_class_mirror.png" }],
+                    "a-class": [{ name: "مرآة جانبية A-Class", year: "2019", price: "25 ريال عماني", img: "assets/body/mirrors/a_class_mirror.png" }],
+                    "c-class": [{ name: "مرآة جانبية C-Class", year: "2016", price: "30 ريال عماني", img: "assets/body/mirrors/c_class_mirror.png" }],
+                    "e-class": [{ name: "مرآة جانبية E-Class", year: "2018", price: "32 ريال عماني", img: "assets/body/mirrors/e_class_mirror.png" }],
+                    "cla": [{ name: "مرآة جانبية CLA", year: "2020", price: "30 ريال عماني", img: "assets/body/mirrors/cla_mirror.png" }],
+                    "glc": [{ name: "مرآة جانبية GLC", year: "2021", price: "35 ريال عماني", img: "assets/body/mirrors/glc_mirror.png" }],
+                    "gle": [{ name: "مرآة جانبية GLE", year: "2019", price: "30 ريال عماني", img: "assets/body/mirrors/gle_side_mirror.png" }],
+                    "amg": [{ name: "مرآة جانبية AMG", year: "2020", price: "40 ريال عماني", img: "assets/body/mirrors/amg_mirror.png" }],
+                    "g-class": [{ name: "مرآة جانبية G-Class", year: "2022", price: "45 ريال عماني", img: "assets/body/mirrors/g_class_mirror.png" }]
+                },
+                trunks: {
+                    "s-class": [{ name: "غطاء صندوق S-Class", year: "2020", price: "50 ريال عماني", img: "assets/body/trunks/s_class_trunk.png" }],
+                    "a-class": [{ name: "غطاء صندوق A-Class", year: "2018", price: "45 ريال عماني", img: "assets/body/trunks/a_class_trunk.png" }],
+                    "c-class": [{ name: "غطاء صندوق C-Class", year: "2016", price: "48 ريال عماني", img: "assets/body/trunks/c_class_trunk.png" }],
+                    "e-class": [{ name: "غطاء صندوق E-Class", year: "2018", price: "50 ريال عماني", img: "assets/body/trunks/e_class_trunk.png" }],
+                    "cla": [{ name: "غطاء صندوق CLA", year: "2020", price: "47 ريال عماني", img: "assets/body/trunks/cla_trunk.png" }],
+                    "glc": [{ name: "غطاء صندوق GLC", year: "2021", price: "50 ريال عماني", img: "assets/body/trunks/glc_trunk.png" }],
+                    "gle": [{ name: "غطاء صندوق GLE", year: "2019", price: "52 ريال عماني", img: "assets/body/trunks/gle_trunk.png" }],
+                    "amg": [{ name: "غطاء صندوق AMG", year: "2020", price: "60 ريال عماني", img: "assets/body/trunks/amg_trunk.png" }],
+                    "g-class": [{ name: "غطاء صندوق G-Class", year: "2022", price: "65 ريال عماني", img: "assets/body/trunks/g_class_trunk.png" }]
+                },
+                grilles: {
+                    "s-class": [{ name: "شبك أمامي S-Class", year: "2020", price: "65 ريال عماني", img: "assets/body/grilles/s_class_grille.png" }],
+                    "a-class": [{ name: "شبك أمامي A-Class", year: "2019", price: "55 ريال عماني", img: "assets/body/grilles/a_class_grille.png" }],
+                    "c-class": [{ name: "شبك أمامي C-Class", year: "2016", price: "60 ريال عماني", img: "assets/body/grilles/c_class_grille.png" }],
+                    "e-class": [{ name: "شبك أمامي E-Class", year: "2018", price: "62 ريال عماني", img: "assets/body/grilles/e_class_grille.png" }],
+                    "cla": [{ name: "شبك أمامي CLA", year: "2020", price: "60 ريال عماني", img: "assets/body/grilles/cla_grille.png" }],
+                    "glc": [{ name: "شبك أمامي GLC", year: "2021", price: "65 ريال عماني", img: "assets/body/grilles/glc_grille.png" }],
+                    "gle": [{ name: "شبك أمامي GLE", year: "2019", price: "68 ريال عماني", img: "assets/body/grilles/gle_grille.png" }],
+                    "amg": [{ name: "شبك أمامي AMG", year: "2016-2022", price: "70 ريال عماني", img: "assets/body/grilles/amg_grille.png" }],
+                    "g-class": [{ name: "شبك أمامي G-Class", year: "2022", price: "75 ريال عماني", img: "assets/body/grilles/g_class_grille.png" }]
+                }
+            },
+            ecu: {
+                "s-class": [{ name: "كمبيوتر محرك S-Class", year: "2020", price: "160 ريال عماني", img: "assets/ecu/s_class_ecu.png" }],
+                "a-class": [{ name: "كمبيوتر محرك A-Class", year: "2019", price: "100 ريال عماني", img: "assets/ecu/a_class_ecu.png" }],
+                "c-class": [{ name: "وحدة ABS C-Class", year: "2015", price: "80 ريال عماني", img: "assets/ecu/c_class_abs.png" }],
+                "e-class": [{ name: "وحدة DME E-Class", year: "2018", price: "120 ريال عماني", img: "assets/ecu/e_class_dme.png" }],
+                "cla": [{ name: "وحدة TCM CLA", year: "2020", price: "110 ريال عماني", img: "assets/ecu/cla_tcm.png" }],
+                "glc": [{ name: "كمبيوتر محرك GLC", year: "2021", price: "130 ريال عماني", img: "assets/ecu/glc_ecu.png" }],
+                "gle": [{ name: "وحدة ABS GLE", year: "2019", price: "125 ريال عماني", img: "assets/ecu/gle_abs.png" }],
+                "amg": [{ name: "وحدة DME AMG", year: "2020", price: "140 ريال عماني", img: "assets/ecu/amg_dme.png" }],
+                "g-class": [{ name: "كمبيوتر محرك G-Class", year: "2022", price: "150 ريال عماني", img: "assets/ecu/g_class_ecu.png" }],
+                "general": [{ name: "وحدة TCM ناقل الحركة", year: "2017", price: "95 ريال عماني", img: "assets/ecu/tcm_general.png" }]
+            },
+            suspension: {
+                shocks: {
+                    "s-class": [{ name: "ممتص صدمات S-Class", year: "2018-2023", price: "100 ريال عماني", img: "assets/suspension/shocks/s_class_shock.png" }],
+                    "a-class": [{ name: "ممتص صدمات A-Class", year: "2019", price: "80 ريال عماني", img: "assets/suspension/shocks/a_class_shock.png" }],
+                    "c-class": [{ name: "ممتص صدمات C-Class", year: "2016", price: "85 ريال عماني", img: "assets/suspension/shocks/c_class_shock.png" }],
+                    "e-class": [{ name: "ممتص صدمات E-Class", year: "2018", price: "90 ريال عماني", img: "assets/suspension/shocks/e_class_shock.png" }],
+                    "cla": [{ name: "ممتص صدمات CLA", year: "2020", price: "85 ريال عماني", img: "assets/suspension/shocks/cla_shock.png" }],
+                    "glc": [{ name: "ممتص صدمات GLC", year: "2021", price: "90 ريال عماني", img: "assets/suspension/shocks/glc_shock.png" }],
+                    "gle": [{ name: "ممتص صدمات GLE", year: "2019", price: "95 ريال عماني", img: "assets/suspension/shocks/gle_shock.png" }],
+                    "amg": [{ name: "ممتص صدمات AMG", year: "2020", price: "100 ريال عماني", img: "assets/suspension/shocks/amg_shock.png" }],
+                    "g-class": [{ name: "ممتص صدمات G-Class", year: "2022", price: "110 ريال عماني", img: "assets/suspension/shocks/g_class_shock.png" }]
+                },
+                control_arms: {
+                    "s-class": [{ name: "ذراع تحكم علوي S-Class", year: "2018-2023", price: "65 ريال عماني", img: "assets/suspension/control_arms/s_class_control_arm.png" }],
+                    "a-class": [{ name: "ذراع تحكم علوي A-Class", year: "2019", price: "55 ريال عماني", img: "assets/suspension/control_arms/a_class_control_arm.png" }],
+                    "c-class": [{ name: "ذراع تحكم علوي C-Class", year: "2015-2022", price: "60 ريال عماني", img: "assets/suspension/control_arms/c_class_control_arm.png" }],
+                    "e-class": [{ name: "ذراع تحكم علوي E-Class", year: "2018", price: "62 ريال عماني", img: "assets/suspension/control_arms/e_class_control_arm.png" }],
+                    "cla": [{ name: "ذراع تحكم علوي CLA", year: "2020", price: "60 ريال عماني", img: "assets/suspension/control_arms/cla_control_arm.png" }],
+                    "glc": [{ name: "ذراع تحكم علوي GLC", year: "2021", price: "65 ريال عماني", img: "assets/suspension/control_arms/glc_control_arm.png" }],
+                    "gle": [{ name: "ذراع تحكم علوي GLE", year: "2019", price: "68 ريال عماني", img: "assets/suspension/control_arms/gle_control_arm.png" }],
+                    "amg": [{ name: "ذراع تحكم علوي AMG", year: "2020", price: "70 ريال عماني", img: "assets/suspension/control_arms/amg_control_arm.png" }],
+                    "g-class": [{ name: "ذراع تحكم علوي G-Class", year: "2022", price: "75 ريال عماني", img: "assets/suspension/control_arms/g_class_control_arm.png" }]
+                },
+                stabilizers: {
+                    "s-class": [{ name: "عصا تثبيت S-Class", year: "2018-2023", price: "50 ريال عماني", img: "assets/suspension/stabilizers/s_class_stabilizer.png" }],
+                    "a-class": [{ name: "عصا تثبيت A-Class", year: "2019", price: "40 ريال عماني", img: "assets/suspension/stabilizers/a_class_stabilizer.png" }],
+                    "c-class": [{ name: "عصا تثبيت C-Class", year: "2016", price: "45 ريال عماني", img: "assets/suspension/stabilizers/c_class_stabilizer.png" }],
+                    "e-class": [{ name: "عصا تثبيت E-Class", year: "2010-2017", price: "45 ريال عماني", img: "assets/suspension/stabilizers/e_class_stabilizer.png" }],
+                    "cla": [{ name: "عصا تثبيت CLA", year: "2020", price: "42 ريال عماني", img: "assets/suspension/stabilizers/cla_stabilizer.png" }],
+                    "glc": [{ name: "عصا تثبيت GLC", year: "2021", price: "45 ريال عماني", img: "assets/suspension/stabilizers/glc_stabilizer.png" }],
+                    "gle": [{ name: "عصا تثبيت GLE", year: "2019", price: "48 ريال عماني", img: "assets/suspension/stabilizers/gle_stabilizer.png" }],
+                    "amg": [{ name: "عصا تثبيت AMG", year: "2020", price: "50 ريال عماني", img: "assets/suspension/stabilizers/amg_stabilizer.png" }],
+                    "g-class": [{ name: "عصا تثبيت G-Class", year: "2022", price: "55 ريال عماني", img: "assets/suspension/stabilizers/g_class_stabilizer.png" }]
+                },
+                air_suspension: {
+                    "s-class": [{ name: "مساعدات هوائية S-Class", year: "2018-2023", price: "120 ريال عماني", img: "assets/suspension/air_suspension/s_class_air_suspension.png" }],
+                    "a-class": [{ name: "نوابض هوائية A-Class", year: "2019", price: "100 ريال عماني", img: "assets/suspension/air_suspension/a_class_air_suspension.png" }],
+                    "c-class": [{ name: "نوابض هوائية C-Class", year: "2016", price: "105 ريال عماني", img: "assets/suspension/air_suspension/c_class_air_suspension.png" }],
+                    "e-class": [{ name: "نوابض هوائية E-Class", year: "2018", price: "110 ريال عماني", img: "assets/suspension/air_suspension/e_class_air_suspension.png" }],
+                    "cla": [{ name: "نوابض هوائية CLA", year: "2020", price: "105 ريال عماني", img: "assets/suspension/air_suspension/cla_air_suspension.png" }],
+                    "glc": [{ name: "نوابض هوائية GLC", year: "2021", price: "110 ريال عماني", img: "assets/suspension/air_suspension/glc_air_suspension.png" }],
+                    "gle": [{ name: "نوابض هوائية GLE", year: "2019-2025", price: "150 ريال عماني", img: "assets/suspension/air_suspension/gle_air_spring.png" }],
+                    "amg": [{ name: "نوابض هوائية AMG", year: "2020", price: "120 ريال عماني", img: "assets/suspension/air_suspension/amg_air_suspension.png" }],
+                    "g-class": [{ name: "نوابض هوائية G-Class", year: "2022", price: "130 ريال عماني", img: "assets/suspension/air_suspension/g_class_air_suspension.png" }]
+                }
+            }
+        };
+
+        const subcategoryInfo = {
+            body: {
+                doors: { title: "الأبواب", img: "assets/body/doors.png", description: "أبواب أمامية وخلفية لمختلف موديلات مرسيدس", price: "من 50 ريال عماني" },
+                front_windows: { title: "النوافذ الأمامية", img: "assets/body/front_windows.png", description: "زجاج أمامي عالي الجودة لمختلف الموديلات", price: "من 45 ريال عماني" },
+                bumpers: { title: "المصدات", img: "assets/body/bumpers.png", description: "مصدات أمامية وخلفية بحالة ممتازة", price: "من 30 ريال عماني" },
+                lights: { title: "الإضاءة", img: "assets/body/lights.png", description: "شمعات أمامية وخلفية أصلية", price: "من 40 ريال عماني" },
+                hoods: { title: "الكبوت", img: "assets/body/hoods.png", description: "أغطية محرك لمختلف الموديلات", price: "من 50 ريال عماني" },
+                fenders: { title: "الرفارف", img: "assets/body/fenders.png", description: "رفارف جانبية بحالة ممتازة", price: "من 35 ريال عماني" },
+                mirrors: { title: "المرايا", img: "assets/body/mirrors.png", description: "مرايا جانبية أصلية", price: "من 25 ريال عماني" },
+                trunks: { title: "صناديق الأمتعة", img: "assets/body/trunks.png", description: "أغطية صناديق بحالة ممتازة", price: "من 45 ريال عماني" },
+                grilles: { title: "الشبك الأمامي", img: "assets/body/grilles.png", description: "شبكات أمامية أصلية وAMG", price: "من 55 ريال عماني" }
+            },
+            ecu: {
+                "s-class": { title: "S-Class", img: "assets/models/s_class.png", description: "وحدات تحكم لسيارات S-Class", price: "من 160 ريال عماني" },
+                "a-class": { title: "A-Class", img: "assets/models/a_class.png", description: "وحدات تحكم لسيارات A-Class", price: "من 100 ريال عماني" },
+                "c-class": { title: "C-Class", img: "assets/models/c_class.png", description: "وحدات تحكم لسيارات C-Class", price: "من 80 ريال عماني" },
+                "e-class": { title: "E-Class", img: "assets/models/e_class.png", description: "وحدات تحكم لسيارات E-Class", price: "من 120 ريال عماني" },
+                "cla": { title: "CLA", img: "assets/models/cla.png", description: "وحدات تحكم لسيارات CLA", price: "من 110 ريال عماني" },
+                "glc": { title: "GLC", img: "assets/models/glc.png", description: "وحدات تحكم لسيارات GLC", price: "من 130 ريال عماني" },
+                "gle": { title: "GLE", img: "assets/models/gle.png", description: "وحدات تحكم لسيارات GLE", price: "من 125 ريال عماني" },
+                "amg": { title: "AMG", img: "assets/models/amg.png", description: "وحدات تحكم لسيارات AMG", price: "من 140 ريال عماني" },
+                "g-class": { title: "G-Class", img: "assets/models/g_class.png", description: "وحدات تحكم لسيارات G-Class", price: "من 150 ريال عماني" },
+                "general": { title: "عام", img: "assets/models/general.png", description: "وحدات تحكم عامة", price: "من 95 ريال عماني" }
+            },
+            suspension: {
+                shocks: { title: "ممتصات الصدمات", img: "assets/suspension/shocks.png", description: "ممتصات صدمات لأداء سلس", price: "من 80 ريال عماني" },
+                control_arms: { title: "أذرعة التحكم", img: "assets/suspension/control_arms.png", description: "أذرعة تحكم علوية وسفلية", price: "من 55 ريال عماني" },
+                stabilizers: { title: "عصي التثبيت", img: "assets/suspension/stabilizers.png", description: "عصي تثبيت لتحسين الاستقرار", price: "من 40 ريال عماني" },
+                air_suspension: { title: "التعليق الهوائي", img: "assets/suspension/air_suspension.png", description: "مساعدات ونوابض هوائية", price: "من 100 ريال عماني" }
+            }
+        };
+
+        const modelInfo = {
+            "s-class": { title: "S-Class", img: "assets/models/s_class.png", description: "قطع غيار لسيارات S-Class الفاخرة" },
+            "a-class": { title: "A-Class", img: "assets/models/a_class.png", description: "قطع غيار لسيارات A-Class المدمجة" },
+            "c-class": { title: "C-Class", img: "assets/models/c_class.png", description: "قطع غيار لسيارات C-Class متعددة الاستخدامات" },
+            "e-class": { title: "E-Class", img: "assets/models/e_class.png", description: "قطع غيار لسيارات E-Class متعددة الاستخدامات" },
+            "cla": { title: "CLA", img: "assets/models/cla.png", description: "قطع غيار لسيارات CLA الأنيقة" },
+            "glc": { title: "GLC", img: "assets/models/glc.png", description: "قطع غيار لسيارات GLC الرياضية" },
+            "gle": { title: "GLE", img: "assets/models/gle.png", description: "قطع غيار لسيارات GLE الفاخرة" },
+            "amg": { title: "AMG", img: "assets/models/amg.png", description: "قطع غيار لسيارات AMG عالية الأداء" },
+            "g-class": { title: "G-Class", img: "assets/models/g_class.png", description: "قطع غيار لسيارات G-Class القوية" },
+            "general": { title: "عام", img: "assets/models/general.png", description: "قطع غيار عامة لمختلف الموديلات" }
+        };
+
+        let users = JSON.parse(localStorage.getItem('users')) || {
+            "admin@example.com": { password: "admin123", isAdmin: true }
+        };
+        let currentUser = localStorage.getItem('currentUser');
+        const loginSection = document.getElementById('login');
+        const adminPanel = document.getElementById('admin-panel');
+        const messageBox = document.getElementById('message-box');
+
+        // Check login status on page load
+        if (currentUser && users[currentUser]?.isAdmin) {
+            loginSection.style.display = 'none';
+            adminPanel.style.display = 'block';
+            displayParts();
+        } else {
+            loginSection.style.display = 'block';
+            adminPanel.style.display = 'none';
+        }
+
+        function showMessage(message, isError = false) {
+            messageBox.textContent = message;
+            messageBox.style.display = 'block';
+            messageBox.style.opacity = '1';
+            messageBox.style.backgroundColor = isError ? '#e63946' : var(--primary-color);
+            setTimeout(() => {
+                messageBox.style.opacity = '0';
+                setTimeout(() => { messageBox.style.display = 'none'; }, 300);
+            }, 3000);
+        }
+
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            if (users[email] && users[email].password === password && users[email].isAdmin) {
+                currentUser = email;
+                localStorage.setItem('currentUser', currentUser);
+                loginSection.style.display = 'none';
+                adminPanel.style.display = 'block';
+                showMessage('تم تسجيل الدخول بنجاح!');
+                displayParts();
+            } else {
+                showMessage('البريد الإلكتروني أو كلمة المرور غير صحيحة أو لستَ مشرفًا.', true);
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            loginSection.style.display = 'block';
+            adminPanel.style.display = 'none';
+            showMessage('تم تسجيل الخروج بنجاح!');
+        }
+
+        function updateSubcategoryOptions() {
+            const category = document.getElementById('part-category').value;
+            const subcategorySelect = document.getElementById('part-subcategory');
+            const subcategoryGroup = document.getElementById('subcategory-group');
+            const modelGroup = document.getElementById('model-group');
+            subcategorySelect.innerHTML = '<option value="">اختر الفئة الفرعية</option>';
+
+            if (['body', 'ecu', 'suspension'].includes(category)) {
+                subcategoryGroup.style.display = 'block';
+                Object.keys(subcategoryInfo[category]).forEach(subcat => {
+                    const option = document.createElement('option');
+                    option.value = subcat;
+                    option.textContent = subcategoryInfo[category][subcat].title;
+                    subcategorySelect.appendChild(option);
+                });
+            } else {
+                subcategoryGroup.style.display = 'none';
+                modelGroup.style.display = 'none';
+            }
+            updateModelOptions();
+        }
+
+        function updateModelOptions() {
+            const category = document.getElementById('part-category').value;
+            const subcategory = document.getElementById('part-subcategory').value;
+            const modelSelect = document.getElementById('part-model');
+            const modelGroup = document.getElementById('model-group');
+            modelSelect.innerHTML = '<option value="">اختر الموديل</option>';
+
+            if (['body', 'ecu', 'suspension'].includes(category) && subcategory) {
+                modelGroup.style.display = 'block';
+                const models = category === 'ecu' ? Object.keys(subcategoryInfo.ecu) : Object.keys(modelInfo).filter(m => m !== 'general');
+                models.forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model;
+                    option.textContent = modelInfo[model].title;
+                    modelSelect.appendChild(option);
+                });
+            } else {
+                modelGroup.style.display = 'none';
+            }
+        }
+
+        function addPart() {
+            const category = document.getElementById('part-category').value;
+            const subcategory = document.getElementById('part-subcategory').value;
+            const model = document.getElementById('part-model').value;
+            const name = document.getElementById('part-name').value;
+            const year = document.getElementById('part-year').value;
+            const price = document.getElementById('part-price').value;
+            const image = document.getElementById('part-image').value;
+
+            if (!name || !year || !price || !image) {
+                showMessage('يرجى ملء جميع الحقول!', true);
+                return;
+            }
+
+            const newPart = { name, year, price, img: `assets/${category}/${subcategory ? subcategory + '/' : ''}${image}` };
+
+            if (['body', 'ecu', 'suspension'].includes(category)) {
+                if (!subcategory || !model) {
+                    showMessage('يرجى اختيار الفئة الفرعية والموديل!', true);
+                    return;
+                }
+                if (!allMercedesParts[category][subcategory][model]) {
+                    allMercedesParts[category][subcategory][model] = [];
+                }
+                allMercedesParts[category][subcategory][model].push(newPart);
+            } else {
+                allMercedesParts[category].push(newPart);
+            }
+
+            localStorage.setItem('allMercedesParts', JSON.stringify(allMercedesParts));
+            showMessage('تمت إضافة القطعة بنجاح!');
+            displayParts();
+            document.getElementById('part-name').value = '';
+            document.getElementById('part-year').value = '';
+            document.getElementById('part-price').value = '';
+            document.getElementById('part-image').value = '';
+        }
+
+        function displayParts() {
+            const partsList = document.getElementById('admin-parts-list');
+            partsList.innerHTML = '';
+
+            Object.keys(allMercedesParts).forEach(category => {
+                if (['body', 'ecu', 'suspension'].includes(category)) {
+                    Object.keys(allMercedesParts[category]).forEach(subcategory => {
+                        Object.keys(allMercedesParts[category][subcategory]).forEach(model => {
+                            allMercedesParts[category][subcategory][model].forEach((part, index) => {
+                                const partItem = document.createElement('div');
+                                partItem.className = 'admin-part-item';
+                                partItem.innerHTML = `
+                                    <img src="${part.img}" alt="${part.name}">
+                                    <div class="part-details">
+                                        <h4>${part.name}</h4>
+                                        <p>الفئة: ${subcategoryInfo[category][subcategory].title}</p>
+                                        <p>الموديل: ${modelInfo[model].title}</p>
+                                        <p>السنة: ${part.year}</p>
+                                        <p>السعر: ${part.price}</p>
+                                    </div>
+                                    <div class="part-actions">
+                                        <button class="edit-btn" onclick="editPart('${category}', '${subcategory}', '${model}', ${index})">تعديل</button>
+                                        <button class="delete-btn" onclick="deletePart('${category}', '${subcategory}', '${model}', ${index})">حذف</button>
+                                    </div>
+                                `;
+                                partsList.appendChild(partItem);
+                            });
+                        });
+                    });
+                } else {
+                    allMercedesParts[category].forEach((part, index) => {
+                        const partItem = document.createElement('div');
+                        partItem.className = 'admin-part-item';
+                        partItem.innerHTML = `
+                            <img src="${part.img}" alt="${part.name}">
+                            <div class="part-details">
+                                <h4>${part.name}</h4>
+                                <p>الفئة: ${category === 'engine' ? 'محركات' : 'علب التروس'}</p>
+                                <p>السنة: ${part.year}</p>
+                                <p>السعر: ${part.price}</p>
+                            </div>
+                            <div class="part-actions">
+                                <button class="edit-btn" onclick="editPart('${category}', null, null, ${index})">تعديل</button>
+                                <button class="delete-btn" onclick="deletePart('${category}', null, null, ${index})">حذف</button>
+                            </div>
+                        `;
+                        partsList.appendChild(partItem);
+                    });
+                }
+            });
+        }
+
+        function editPart(category, subcategory, model, index) {
+            let part;
+            if (subcategory && model) {
+                part = allMercedesParts[category][subcategory][model][index];
+            } else {
+                part = allMercedesParts[category][index];
+            }
+
+            document.getElementById('part-category').value = category;
+            updateSubcategoryOptions();
+            if (subcategory) {
+                document.getElementById('part-subcategory').value = subcategory;
+                updateModelOptions();
+                document.getElementById('part-model').value = model;
+            }
+            document.getElementById('part-name').value = part.name;
+            document.getElementById('part-year').value = part.year;
+            document.getElementById('part-price').value = part.price;
+            document.getElementById('part-image').value = part.img.split('/').pop();
+
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.textContent = 'تحديث القطعة';
+            submitBtn.onclick = () => {
+                if (subcategory && model) {
+                    allMercedesParts[category][subcategory][model][index] = {
+                        name: document.getElementById('part-name').value,
+                        year: document.getElementById('part-year').value,
+                        price: document.getElementById('part-price').value,
+                        img: `assets/${category}/${subcategory}/${document.getElementById('part-image').value}`
+                    };
+                } else {
+                    allMercedesParts[category][index] = {
+                        name: document.getElementById('part-name').value,
+                        year: document.getElementById('part-year').value,
+                        price: document.getElementById('part-price').value,
+                        img: `assets/${category}/${document.getElementById('part-image').value}`
+                    };
+                }
+                localStorage.setItem('allMercedesParts', JSON.stringify(allMercedesParts));
+                showMessage('تم تحديث القطعة بنجاح!');
+                displayParts();
+                document.getElementById('part-name').value = '';
+                document.getElementById('part-year').value = '';
+                document.getElementById('part-price').value = '';
+                document.getElementById('part-image').value = '';
+                submitBtn.textContent = 'إضافة القطعة';
+                submitBtn.onclick = addPart;
+            };
+        }
+
+        function deletePart(category, subcategory, model, index) {
+            if (confirm('هل أنت متأكد من حذف هذه القطعة؟')) {
+                if (subcategory && model) {
+                    allMercedesParts[category][subcategory][model].splice(index, 1);
+                } else {
+                    allMercedesParts[category].splice(index, 1);
+                }
+                localStorage.setItem('allMercedesParts', JSON.stringify(allMercedesParts));
+                showMessage('تم حذف القطعة بنجاح!');
+                displayParts();
+            }
+        }
+
+        // Initialize subcategory options on page load
+        updateSubcategoryOptions();
+    </script>
+</body>
+</html>
